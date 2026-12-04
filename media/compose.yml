@@ -30,7 +30,7 @@ services:
   # Personal media server with movies and tv-series
   plex:
     container_name: plex
-    image: lscr.io/linuxserver/plex:1.43.5.11079-b3b13e506-ls330@sha256:01a53d9c7adcbb3701fbb0a4230c0a37c85453759b6b05a67356c3c7a09de08d
+    image: lscr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls336@sha256:1e9b3d440cae2c514a0d59d75171d49596f2da40acb013a1dd364155b8060574
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 2g
     logging: *logging
@@ -88,7 +88,7 @@ services:
   # the LAN and the tailnet reach it through Caddy alone, at https://assistant.HOME_DOMAIN
   homeassistant:
     container_name: homeassistant
-    image: ghcr.io/home-assistant/home-assistant:2026.11.0@sha256:c6c1ca9931036bf3a2c4cc088d8db25dfea3b33935a5ecc83c40349462e2f69e
+    image: ghcr.io/home-assistant/home-assistant:2026.12.0@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1g
     logging: *logging
@@ -121,7 +121,7 @@ services:
   # A feature-rich torrent client for downloading media, with a nice web UI
   qbittorrent:
     container_name: qbittorrent
-    image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls485@sha256:75ecbb1c89ab7b0a21c4bde40b4820e4f1649d2d56d83b91913422155e8d2a5f
+    image: lscr.io/linuxserver/qbittorrent:5.3.1_v2.1.3-ls491@sha256:bed7ec2b4268d7a904c864440a78c18ecc53e6b7e054413e9d1c99afb8c7f163
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 2g
     logging: *logging
@@ -213,7 +213,7 @@ services:
   # Nice app for requesting new content
   seerr:
     container_name: seerr
-    image: ghcr.io/seerr-team/seerr:v3.5.1@sha256:d8fab675b55ad293ded98fd71efcfd46054cbad9746534ae1cc4794a88c0b3be
+    image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
     init: true
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1g
@@ -239,7 +239,7 @@ services:
   # Radarr
   # A movie collection manager for grabing and downloading movies
   radarr:
-    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls324@sha256:084b3b2ab1d0ef930660727259546a241f2bdf67c9ed085d54bf1486a6887c9b
+    image: lscr.io/linuxserver/radarr:7.0.3.10918-ls329@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
     container_name: radarr
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1g
@@ -267,7 +267,7 @@ services:
   # A TV series manager for grabing, sorting and organizing new series
   sonarr:
     container_name: sonarr
-    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls1@sha256:48e36b608b461273b9dae857725cd0561a127f2c694b687318f6d0c5ce63e5c9
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls329@sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1g
     logging: *logging
@@ -294,7 +294,7 @@ services:
   # Indexer manager/proxy for torrent trackers
   prowlarr:
     container_name: prowlarr
-    image: lscr.io/linuxserver/prowlarr:2.7.0.5723-ls166@sha256:04be30163fbaf48d6aeee7b5893c9f6614ffbad6d853971df0d6dcdf01c7f104
+    image: lscr.io/linuxserver/prowlarr:3.1.0.5799-ls171@sha256:5411875d60114c4cedeb0a681b531da790b22e1901d7b15563a742dccea6e628
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1g
     logging: *logging
@@ -381,7 +381,7 @@ services:
   # files seed on more trackers with no new download. Config: ${DOCKER}/cross-seed/config.js.
   cross-seed:
     container_name: cross-seed
-    image: ghcr.io/cross-seed/cross-seed:6.13.9@sha256:9279fa3b4c6f09915614ec819c6dc97e1e844d863b35c009ababd54bad0489d5
+    image: ghcr.io/cross-seed/cross-seed:6.13.9@sha256:c310f84e040b82c140424f6377fa36487335261037175ef9cec3aefc92b93076
     user: ${PUID:?PUID must be set}:${PGID:?PGID must be set}
     command: daemon
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
@@ -414,7 +414,7 @@ services:
   # module, for Let's Encrypt certificates without inbound ports.
   caddy:
     container_name: caddy
-    image: ghcr.io/caddybuilds/caddy-cloudflare:2.11.7@sha256:9c398a17f826530b99e0a68e63ba85f341ddbadc9c2f23668a1aa8f58ce33fb8
+    image: ghcr.io/caddybuilds/caddy-cloudflare:2.11.9@sha256:17505a5e55432764957953787b065f400a1f1a0c280c3b4da2c99ce4746708d6
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 256m
     logging: *logging
@@ -443,7 +443,7 @@ services:
   # are created in its web UI; tinyauth is its client for the gated web UIs.
   pocket-id:
     container_name: pocket-id
-    image: ghcr.io/pocket-id/pocket-id:v2.19.1@sha256:f085157f0b6ea4b2e8aa5ecfd99eada0d83a4960f3a3dcfd46014097d0ef7ab5
+    image: ghcr.io/pocket-id/pocket-id:v2.19.3@sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 256m
     logging: *logging
@@ -492,7 +492,7 @@ services:
   # Dashboard for the media apps at http://home.local (media/homepage/*.yaml)
   homepage:
     container_name: homepage
-    image: ghcr.io/gethomepage/homepage:v2.7.0@sha256:19c5c09184458a41b7b5915e71463a39f36cd33540f41bdbed008791b8182d5f
+    image: ghcr.io/gethomepage/homepage:v2.9.1@sha256:62d91aa40aaa6ce04facb0d378d683f0b1e1b55c5d529153ecf589d87e5fd35e
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 256m
     logging: *logging
@@ -542,7 +542,7 @@ services:
   # Bridge network: no DLNA, and peers cannot connect in.
   torrserver:
     container_name: torrserver
-    image: ghcr.io/yourok/torrserver:MatriX.148@sha256:08461086e30832e1497c2ff1d57ea723d8f18b3ad6f0f0d0f956bfe58c3e85ba
+    image: ghcr.io/yourok/torrserver:MatriX.152@sha256:3931b898b70cd30364efaebf1432fe4691237f33279653c534ee68dc1a412d4a
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 1536m
     logging: *logging
@@ -563,7 +563,7 @@ services:
   # Companion that manages and downloads subtitles based on your requirements
   bazarr:
     container_name: bazarr
-    image: lscr.io/linuxserver/bazarr:v1.6.2-ls370@sha256:9a625883f054e722795affe5e3ca71057e6ed817ecdf99f4a99624346fcc509c
+    image: lscr.io/linuxserver/bazarr:v1.6.2-ls375@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 512m
     logging: *logging
