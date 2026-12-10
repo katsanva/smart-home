@@ -345,7 +345,7 @@ services:
   ukr-torznab:
     profiles: [ukr-torznab]
     container_name: ukr-torznab
-    image: ghcr.io/katsanva/ukr-torznab:sha-c141eb5@sha256:d690dfcc22df4ba6066fa249ff6d25c51cbfc334565ebed108c6756e58550f79
+    image: ghcr.io/katsanva/ukr-torznab:sha-8aff00f@sha256:bc4ae91413a28b685cc42339a1f3e7b5f41a61f12fc403a24fc831462b1b9bb8
     restart: on-failure # boot startup is owned by systemd/smart-home-media.service
     mem_limit: 512m
     logging: *logging
